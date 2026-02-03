@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            z-index: 10;
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 80%;
+        }
+        
+        h1 {
+            color: #e84393;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        #yesBtn {
+            background: linear-gradient(to right, #e91e63, #ff4081);
+            color: white;
+        }
+        
+        #noBtn {
+            background: linear-gradient(to right, #2196f3, #21d4fd);
+            color: white;
+            position: relative;
+        }
+        
+        #message {
+            display: none;
+            margin-top: 30px;
+            font-size: 1.8rem;
+            color: #e91e63;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff6b81;
+            animation: float 8s infinite ease-in-out;
+            user-select: none;
+            z-index: 1;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, -80px) rotate(10deg); }
+            50% { transform: translate(-80px, 100px) rotate(-10deg); }
+            75% { transform: translate(120px, 80px) rotate(5deg); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts -->
+    <div class="heart" style="top:10%; left:15%;">❤️</div>
+    <div class="heart" style="top:20%; left:80%;">❤️</div>
+    <div class="heart" style="top:70%; left:10%;">❤️</div>
+    <div class="heart" style="top:80%; left:75%;">❤️</div>
+    <div class="heart" style="top:40%; left:50%;">❤️</div>
+    
+    <div class="container">
+        <h1>Will you be my Valentine?</h1>
+        <div class="buttons">
+            <button id="yesBtn">YES</button>
+            <button id="noBtn">NO</button>
+        </div>
+        <div id="message">I knew you'd say yes! Will meet you soon. Bye love...</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const message = document.getElementById('message');
+            const hearts = document.querySelectorAll('.heart');
+            
+            // Make hearts move continuously
+            hearts.forEach(heart => {
+                heart.style.animationDuration = `${Math.random() * 10 + 5}s`;
+            });
+            
+            // Make "No" button move away when hovered
+            noBtn.addEventListener('mouseover', function() {
+                const container = this.parentElement;
+                const maxX = container.offsetWidth - this.offsetWidth;
+                const maxY = container.offsetHeight - this.offsetHeight;
+                
+                this.style.position = 'absolute';
+                this.style.left = `${Math.random() * maxX}px`;
+                this.style.top = `${Math.random() * maxY}px`;
+                this.style.transition = 'left 0.5s, top 0.5s';
+            });
+            
+            // Handle "Yes" button click
+            yesBtn.addEventListener('click', function() {
+                message.style.display = 'block';
+                document.querySelector('.buttons').style.display = 'none';
+                
+                // Create fireworks effect
+                for(let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const firework = document.createElement('div');
+                        firework.innerHTML = '❤️';
+                        firework.className = 'heart';
+                        firework.style.left = `${Math.random() * 100}%`;
+                        firework.style.top = `${Math.random() * 100}%`;
+                        firework.style.fontSize = `${Math.random() * 3 + 2}rem`;
+                        document.body.appendChild(firework);
+                        
+                        // Remove after animation
+                        setTimeout(() => {
+                            firework.remove();
+                        }, 5000);
+                    }, i * 100);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
